@@ -1,0 +1,22 @@
+﻿<telerik:RadWindow x:Class="IctSKAISvr.MainWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:local="clr-namespace:IctSKAISvr"
+                    mc:Ignorable="d"
+                    xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+                    xmlns:navigation="clr-namespace:Telerik.Windows.Controls.Navigation;assembly=Telerik.Windows.Controls.Navigation"
+                    navigation:RadWindowInteropHelper.ShowInTaskbar="True"
+                    Header="스마트 횡단보도 AI 연계 서버" Height="100" Width="300"
+                   Closed="RadWindow_Closed">
+    <Grid>
+
+        <TextBlock Name="TimeBlock" 
+                   Text="0000-00-00 00:00:00"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   FontSize="20"/>
+
+    </Grid>
+</telerik:RadWindow>
