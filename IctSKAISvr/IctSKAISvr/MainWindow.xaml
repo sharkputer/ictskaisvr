@@ -8,15 +8,61 @@
                     xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
                     xmlns:navigation="clr-namespace:Telerik.Windows.Controls.Navigation;assembly=Telerik.Windows.Controls.Navigation"
                     navigation:RadWindowInteropHelper.ShowInTaskbar="True"
-                    Header="스마트 횡단보도 AI 연계 서버" Height="100" Width="300"
+                    Header="스마트 횡단보도 AI 연계 서버" Height="300" Width="600"
                    Closed="RadWindow_Closed">
     <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
 
         <TextBlock Name="TimeBlock" 
                    Text="0000-00-00 00:00:00"
                    VerticalAlignment="Center"
-                   HorizontalAlignment="Center"
-                   FontSize="20"/>
+                   HorizontalAlignment="Left"
+                   FontSize="20"
+                   Grid.Row="0"
+                   Margin="5,0,0,0"/>
+
+        <telerik:RadButton Content="전체 지우기"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Grid.Row="0"
+                           Margin="5"
+                           Command="{Binding ClearCmd}"/>
+
+        <telerik:RadGridView    RowIndicatorVisibility="Collapsed"
+                                ShowGroupPanel="False"
+                                IsSynchronizedWithCurrentItem="True"
+                                IsFilteringAllowed="False"
+                                AutoGenerateColumns="False"
+                                ItemsSource="{Binding DetectInfos}"
+                                SelectionMode="Extended"
+                                IsReadOnly="True"
+                                Grid.Row="1"
+                                Margin="5"
+                                >
+            <telerik:RadGridView.Columns>
+
+                <telerik:GridViewDataColumn Header="요청 시간"
+                                            HeaderTextAlignment="Center"
+                                            TextAlignment="Left"
+                                            DataMemberBinding="{Binding ReqT}"
+                                            DataFormatString="yyyy/MM/dd HH:mm:ss.ffff"/>
+
+                <telerik:GridViewDataColumn Header="처리 시간 (초)"
+                                            HeaderTextAlignment="Center"
+                                            TextAlignment="Left"
+                                            DataMemberBinding="{Binding DetectingTime.Elapsed.TotalSeconds}"/>
+
+                <telerik:GridViewDataColumn Header="결과 저장"
+                                            HeaderTextAlignment="Center"
+                                            TextAlignment="Left"
+                                            DataMemberBinding="{Binding ReqFilepath}"/>
+
+            </telerik:RadGridView.Columns>
+        </telerik:RadGridView>
 
     </Grid>
 </telerik:RadWindow>

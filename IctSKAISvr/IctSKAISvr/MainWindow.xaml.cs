@@ -4,6 +4,8 @@ using IctSkCommon.Utils;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -41,6 +43,52 @@ namespace IctSKAISvr
             TimeT.Interval = TimeSpan.FromSeconds(1);
             TimeT.Tick += TimeT_Tick;
             TimeT.Start();
+
+            DispatcherTimer DeleteResultT = new DispatcherTimer();
+            DeleteResultT.Interval = TimeSpan.FromHours(1);
+            DeleteResultT.Tick += DeleteResultT_Tick;
+            DeleteResultT.Start();
+        }
+
+        private void DeleteResultT_Tick(object sender, EventArgs e)
+        {
+            DateTime NowT = DateTime.Now.AddDays(-1 * GlobalVariable.Instance().SaveDays);
+
+            string folderpath = GlobalVariable.ReqResultFolder;
+
+            foreach (DirectoryInfo di_y in new DirectoryInfo(folderpath).GetDirectories())
+            {
+                int year = int.Parse(di_y.Name);
+
+                if (NowT.Year > year)
+                {
+                    di_y.Delete(true);
+                }
+                else
+                {
+                    foreach (DirectoryInfo di_m in new DirectoryInfo(di_y.FullName).GetDirectories())
+                    {
+                        int month = int.Parse(di_m.Name);
+
+                        if (NowT.Month > month)
+                        {
+                            di_m.Delete(true);
+                        }
+                        else
+                        {
+                            foreach (DirectoryInfo di_d in new DirectoryInfo(di_m.FullName).GetDirectories())
+                            {
+                                int day = int.Parse(di_d.Name);
+
+                                if (NowT.Day > day)
+                                {
+                                    di_d.Delete(true);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         private void TimeT_Tick(object sender, EventArgs e)
@@ -60,6 +108,24 @@ namespace IctSKAISvr
     {
 
         #region [ Prop ]
+
+        public const int MaxDetectInfos = 2048;
+        public ObservableCollection<DetectInfo> DetectInfos { get; set; } = new ObservableCollection<DetectInfo>();
+
+        #endregion
+
+        #region [ Evt ]
+
+        private RelayCommand _ClearCmd = null;
+        public RelayCommand ClearCmd
+        {
+            get { return _ClearCmd ?? (_ClearCmd = new RelayCommand(OnClear)); }
+        }
+
+        private void OnClear()
+        {
+            DetectInfos.Clear();
+        }
 
         #endregion
 
@@ -116,10 +182,11 @@ namespace IctSKAISvr
 
                     detectinfo.DetectBottomCar();
 
-                    if (GlobalVariable.Instance().IsSaveImage)
-                        detectinfo.SaveDrawImage();
+                    detectinfo.SaveDrawImage();
 
                     response = detectinfo.SerializeResponse().ToString();
+
+                    AddDetectInfo(detectinfo);
                 }
             }
             catch (Exception ex)
@@ -142,6 +209,20 @@ namespace IctSKAISvr
         }
 
         #endregion
+
+        #endregion
+
+        #region [ Func ]
+
+        private void AddDetectInfo(DetectInfo detect)
+        {
+            if (DetectInfos.Count > MaxDetectInfos)
+            {
+                DetectInfos.RemoveAt(0);
+            }
+
+            DetectInfos.Add(detect);
+        }
 
         #endregion
 

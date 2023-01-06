@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IctSKAISvr", "IctSKAISvr\Ic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IctSkCommon", "..\..\ictskcommon\IctSkCommon\IctSkCommon.csproj", "{5590FF79-4B5B-4805-BD3C-5FA1CF784EFB}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupIctSKAISvr", "SetupIctSKAISvr\SetupIctSKAISvr.vdproj", "{B767A696-D899-48CE-95A8-2615D1D3BF54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,8 @@ Global
 		{5590FF79-4B5B-4805-BD3C-5FA1CF784EFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5590FF79-4B5B-4805-BD3C-5FA1CF784EFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5590FF79-4B5B-4805-BD3C-5FA1CF784EFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B767A696-D899-48CE-95A8-2615D1D3BF54}.Debug|Any CPU.ActiveCfg = Debug
+		{B767A696-D899-48CE-95A8-2615D1D3BF54}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
